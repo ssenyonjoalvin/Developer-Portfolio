@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      # Guardrail: fail if private data ever reaches the built site.
+      - name: Private-data scan
+        run: |
+          if grep -rniE "0791017844|0701358137|2200706952|22/U/6952|19-SEP-2002|19/09/2002" dist --include=*.html --include=*.js; then
+            echo "Private data found in build output" && exit 1
+          fi

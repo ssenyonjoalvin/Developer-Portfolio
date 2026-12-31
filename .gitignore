@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules
+dist
+*.tsbuildinfo
+coverage
+
+# Secrets: only the example file is committed
+*.local
+.env
+.env.*
+!.env.example
+
+# Hosting
+.vercel
+
+# Editors and IDEs (personal settings, not part of the project)
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
